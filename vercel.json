@@ -1,9 +1,14 @@
 {
   "version": 2,
   "framework": "vite",
-  "installCommand": "cd client && pnpm install --frozen-lockfile",
-  "buildCommand": "cd client && pnpm build",
+  "installCommand": "corepack enable && corepack prepare pnpm@9.0.0 --activate && cd client && pnpm install --frozen-lockfile",
+  "buildCommand": "corepack enable && corepack prepare pnpm@9.0.0 --activate && cd client && pnpm build",
   "outputDirectory": "client/dist",
+  "build": {
+    "env": {
+      "PNPM_VERSION": "9.0.0"
+    }
+  },
   "routes": [
     {
       "src": "/(.*)",
