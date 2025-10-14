@@ -11,12 +11,7 @@
 
 ### 1. Environment Setup
 
-Copy the environment file:
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and set your configuration values, especially:
+Edit `.env` file and set your configuration values, especially:
 - Database connection string
 - Mapbox access token (get from https://mapbox.com)
 
@@ -54,8 +49,8 @@ The API will be available at http://localhost:8000
 
 ```bash
 cd client
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 The web app will be available at http://localhost:3000
@@ -79,7 +74,7 @@ This will start:
 
 ```bash
 # Build frontend
-cd client && npm run build
+cd client && pnpm build
 
 # Backend is ready for production with:
 cd server && pip install -r requirements.txt

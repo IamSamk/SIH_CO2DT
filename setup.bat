@@ -21,11 +21,10 @@ if %errorlevel% neq 0 (
     echo ✅ Python is available
 )
 
-REM Setup environment file
+REM Check environment file
 if not exist .env (
-    echo 📝 Creating environment file...
-    copy .env.example .env
-    echo ⚠️  Please edit .env file with your configuration
+    echo ⚠️  .env file not found. Please create one with your configuration
+    echo 📝 Required variables: DATABASE_URL, REDIS_URL, MAPBOX_ACCESS_TOKEN
 ) else (
     echo ✅ Environment file exists
 )
@@ -34,7 +33,7 @@ REM Setup client
 echo 🌐 Setting up client...
 cd client
 if not exist node_modules (
-    npm install
+    pnpm install
 ) else (
     echo ✅ Client dependencies already installed
 )
@@ -58,7 +57,7 @@ echo To start development:
 echo 1. Edit .env file with your configuration
 echo 2. Start PostgreSQL and Redis servers
 echo 3. Run 'docker-compose up' or start services manually:
-echo    - Frontend: cd client ^&^& npm run dev
+echo    - Frontend: cd client ^&^& pnpm dev
 echo    - Backend: cd server ^&^& uvicorn app.main:app --reload
 echo.
 echo Access the application at:

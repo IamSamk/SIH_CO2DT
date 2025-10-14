@@ -19,11 +19,10 @@ check_dependency "node"
 check_dependency "python3"
 check_dependency "pip"
 
-# Setup environment file
+# Check environment file
 if [ ! -f .env ]; then
-    echo "📝 Creating environment file..."
-    cp .env.example .env
-    echo "⚠️  Please edit .env file with your configuration"
+    echo "⚠️  .env file not found. Please create one with your configuration"
+    echo "📝 Required variables: DATABASE_URL, REDIS_URL, MAPBOX_ACCESS_TOKEN"
 else
     echo "✅ Environment file exists"
 fi
@@ -32,7 +31,7 @@ fi
 echo "🌐 Setting up client..."
 cd client
 if [ ! -d node_modules ]; then
-    npm install
+    pnpm install
 else
     echo "✅ Client dependencies already installed"
 fi
@@ -56,7 +55,7 @@ echo "To start development:"
 echo "1. Edit .env file with your configuration"
 echo "2. Start PostgreSQL and Redis servers"
 echo "3. Run 'docker-compose up' or start services manually:"
-echo "   - Frontend: cd client && npm run dev"
+echo "   - Frontend: cd client && pnpm dev"
 echo "   - Backend: cd server && uvicorn app.main:app --reload"
 echo ""
 echo "Access the application at:"

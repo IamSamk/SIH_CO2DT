@@ -1,7 +1,7 @@
 import React from 'react'
 import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material'
 import { Link, useLocation } from 'react-router-dom'
-import { Dashboard as DashboardIcon, Map as MapIcon, Scenario as ScenarioIcon } from '@mui/icons-material'
+import { Dashboard as DashboardIcon, Map as MapIcon, Science as ScenarioIcon } from '@mui/icons-material'
 
 const Navbar: React.FC = () => {
   const location = useLocation()

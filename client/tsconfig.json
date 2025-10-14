@@ -17,7 +17,8 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "recharts": ["./node_modules/recharts/types/index.d.ts"]
     }
   },
   "include": ["src"],

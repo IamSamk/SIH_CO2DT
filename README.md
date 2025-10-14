@@ -67,7 +67,7 @@ Clean, centralized full-stack application structure:
 1. **Install Dependencies**
    ```bash
    # Frontend
-   cd client && npm install
+   cd client && pnpm install
    
    # Backend
    cd server && pip install -r requirements.txt
@@ -75,14 +75,13 @@ Clean, centralized full-stack application structure:
 
 2. **Environment Setup**
    ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
+   # Edit .env file with your configuration (especially Mapbox token)
    ```
 
 3. **Start Development Servers**
    ```bash
    # Frontend (Terminal 1)
-   cd client && npm run dev
+   cd client && pnpm dev
    
    # Backend (Terminal 2)  
    cd server && uvicorn app.main:app --reload
@@ -97,9 +96,9 @@ Clean, centralized full-stack application structure:
 ```bash
 # Frontend
 cd client
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run lint         # Lint TypeScript/React code
+pnpm dev             # Start development server
+pnpm build           # Build for production
+pnpm lint            # Lint TypeScript/React code
 
 # Backend  
 cd server

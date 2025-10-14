@@ -4,17 +4,35 @@ import { BrowserRouter } from 'react-router-dom'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
 import App from './App.tsx'
+import 'mapbox-gl/dist/mapbox-gl.css'
 import './index.css'
 
 const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: 'dark',
     primary: {
-      main: '#2e7d32', // Green theme for environmental focus
+      main: '#64ffda',
     },
     secondary: {
-      main: '#1976d2',
+      main: '#7c4dff',
     },
+    background: {
+      default: '#050d0f',
+      paper: 'rgba(6, 24, 32, 0.86)',
+    },
+    success: {
+      main: '#4caf7a',
+    },
+    info: {
+      main: '#4dd0e1',
+    },
+  },
+  typography: {
+    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    h1: { fontWeight: 700 },
+    h2: { fontWeight: 700 },
+    h3: { fontWeight: 700 },
+    button: { textTransform: 'none', fontWeight: 600 },
   },
 })
 
